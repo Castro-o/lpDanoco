@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
+/* ── Font Faces ──────────────────────────────────────────────── */
+/* AOT Lost Contact — Logo / Brand */
+@font-face {
+  font-family: "AOT Lost Contact";
+  src: url("/fonts/AOT Lost Contact.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AOT Lost Contact Round";
+  src: url("/fonts/AOT Lost Contact Round.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Formula — Hero / Display titles */
+@font-face {
+  font-family: "Formula";
+  src: url("/fonts/Formula-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Formula";
+  src: url("/fonts/Formula-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* MonumentMono — Nav / Buttons / UI elements */
+@font-face {
+  font-family: "MonumentMono";
+  src: url("/fonts/MonumentMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MonumentMono";
+  src: url("/fonts/MonumentMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Theme tokens ────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #060608;
+  --color-surface: #0e0e12;
+  --color-border: #1e1e28;
+  --color-accent: #FF6A00;
+  --color-accent-orange: #f5a623;
+  --color-accent-red: #e63946;
+  --color-text: #f1eee9;
+  --color-text-muted: #7a7a8c;
+
+  --font-display: "Formula", "Impact", "Arial Black", sans-serif;
+  --font-mono: "MonumentMono", "JetBrains Mono", "Fira Code", monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-orange: var(--color-accent-orange);
+  --color-accent-red: var(--color-accent-red);
+  --color-muted: var(--color-text-muted);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Global styles ───────────────────────────────────────────── */
+* {
+  cursor: none !important;
+}
+
+::selection {
+  background-color: #FF6A00;
+  color: #060608;
+}
+
+::-moz-selection {
+  background-color: #FF6A00;
+  color: #060608;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ── Noise overlay ───────────────────────────────────────────── */
+.noise-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
 }
