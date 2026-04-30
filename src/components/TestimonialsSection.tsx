@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
         initial={{ opacity: 0, y: 40 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
-        className="mx-auto mb-16 max-w-[1400px] px-6 text-center font-bold uppercase leading-[0.85] tracking-tight text-[var(--color-text)] md:px-10 lg:px-16"
+        className="mb-16 w-full text-center font-bold uppercase leading-[0.85] tracking-tight text-[var(--color-text)]"
         style={{
           fontFamily: "var(--font-display)",
           fontSize: "clamp(4rem, 15.5vw, 18rem)",
