@@ -14,6 +14,7 @@ interface Tier {
   features: string[];
   highlight?: boolean;
   image: string;
+  href: string;
 }
 
 const TIERS: Tier[] = [
@@ -30,6 +31,7 @@ const TIERS: Tier[] = [
       "Acesso imediato",
     ],
     image: "/images/Curso de mapas.png",
+    href: "https://pay.hotmart.com/V105894806E",
   },
   {
     id: "02",
@@ -44,6 +46,7 @@ const TIERS: Tier[] = [
       "Acesso vitalício",
     ],
     image: "/images/Curso De mira.png",
+    href: "https://pay.hotmart.com/S105895440C",
   },
   {
     id: "03",
@@ -61,6 +64,7 @@ const TIERS: Tier[] = [
     ],
     highlight: true,
     image: "/images/cursocompleto (1).png",
+    href: "https://pay.hotmart.com/A90837973V",
   },
 ];
 
@@ -185,7 +189,9 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
 
         {/* CTA */}
         <a
-          href="#"
+          href={tier.href}
+          target="_blank"
+          rel="noopener noreferrer"
           className={`group/btn relative flex items-center justify-center overflow-hidden py-3.5 text-[10px] font-bold uppercase tracking-wider transition-all ${
             tier.highlight
               ? "bg-[var(--color-accent)] text-[var(--color-bg)] hover:brightness-90"
