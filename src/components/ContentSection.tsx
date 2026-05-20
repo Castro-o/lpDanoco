@@ -45,10 +45,10 @@ const CONTENT_ITEMS: ContentItem[] = [
   },
   {
     id: "04",
-    title: "ESTRATÉGIA",
-    subtitle: "LEITURA DE JOGO",
+    title: "BE A PRO",
+    subtitle: "CURSO COMPLETO",
     description:
-      "Economia, leitura de round, decisões em tempo real. Jogue com intenção, não no automático.",
+      "Mapas, mira, movimentação — tudo junto no pacote definitivo. O mesmo método que formou um profissional, agora na sua mão. Pare de jogar no achismo e evolua com direção.",
     image: "/images/thumb%204.webp",
   },
 ];
@@ -85,8 +85,8 @@ function ContentCard({
         }}
       >
         <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
-          style={{ backgroundImage: `url(${item.image})` }}
+          className="absolute inset-0 bg-[size:100%_100%] bg-no-repeat bg-center transition-transform duration-700 hover:scale-105"
+          style={{ backgroundImage: `url("${item.image}")` }}
         />
         <div className="absolute inset-0 bg-black/20" />
         <div className="relative z-10 flex h-full w-full items-center justify-center">

@@ -21,21 +21,21 @@ const TIERS: Tier[] = [
     id: "01",
     label: "INICIANTE",
     title: "CURSO DE MAPA",
-    price: "R$ 49,90",
+    price: "R$ 259,90",
     features: [
-      "1 mapa à sua escolha",
+      "8 mapas completos",
       "Posicionamento completo",
       "Utilitárias do mapa",
       "Acesso vitalício",
       "Acesso imediato",
     ],
-    image: "/images/thumb%201.jpg",
+    image: "/images/Curso de mapas.png",
   },
   {
     id: "02",
     label: "INTERMEDIÁRIO",
     title: "MIRA + MOVIMENTO",
-    price: "R$ 69,90",
+    price: "R$ 99,90",
     features: [
       "Módulo de Mira completo",
       "Módulo de Movimentação",
@@ -43,7 +43,7 @@ const TIERS: Tier[] = [
       "Controle de spray",
       "Acesso vitalício",
     ],
-    image: "/images/thumb%202.webp",
+    image: "/images/Curso De mira.png",
   },
   {
     id: "03",
@@ -60,7 +60,7 @@ const TIERS: Tier[] = [
       "Acesso vitalício + imediato",
     ],
     highlight: true,
-    image: "/images/thumb%204.webp",
+    image: "/images/cursocompleto (1).png",
   },
 ];
 
@@ -99,14 +99,13 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
       </div>
 
       {/* ── Image area ─────────────────────────────────────── */}
-      <div className="relative h-64 overflow-hidden bg-[var(--color-surface)] sm:h-72 lg:h-80">
+      <div className="relative w-full aspect-square overflow-hidden bg-[var(--color-surface)]">
         <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-          style={{ backgroundImage: `url(${tier.image})` }}
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+          style={{ backgroundImage: `url("${tier.image}")` }}
         />
         {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[var(--color-bg)]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-bg)]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/40 to-transparent" />
 
         {/* Centered label overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
